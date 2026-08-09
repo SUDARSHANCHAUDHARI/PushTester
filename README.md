@@ -13,6 +13,15 @@
 
 Sends a test push via Firebase Cloud Messaging (legacy HTTP API) to a device token, for verifying notification handling. Server key comes from the FCM_SERVER_KEY env var — never passed on the command line. Stdlib only (urllib). APNs direct sending needs a .p8 auth key + JWT and is out of scope for v1 (use FCM, which proxies to APNs for iOS).
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/PushTester.git
+cd PushTester
+```
+
 ## Usage
 
 ```bash
@@ -23,6 +32,10 @@ python3 push_tester.py --about
 ## Requirements
 
 - an FCM server key in `FCM_SERVER_KEY`
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 
