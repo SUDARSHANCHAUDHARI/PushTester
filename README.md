@@ -1,6 +1,6 @@
 <h1 align="center">PushTester</h1>
 
-<p align="center">Sends a test push via Firebase Cloud Messaging (legacy HTTP API) to a device token, for verifying notification…</p>
+<p align="center">Sends a test push via the Firebase Cloud Messaging HTTP v1 API to a device token, for verifying notification…</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
@@ -11,7 +11,7 @@
 
 > ⚠️ **v1.0 — written but not yet verified on-device.** Test on your machine before relying on it.
 
-Sends a test push via Firebase Cloud Messaging (legacy HTTP API) to a device token, for verifying notification handling. Server key comes from the FCM_SERVER_KEY env var — never passed on the command line. Stdlib only (urllib). APNs direct sending needs a .p8 auth key + JWT and is out of scope for v1 (use FCM, which proxies to APNs for iOS).
+Sends a test push via the Firebase Cloud Messaging HTTP v1 API to a device token, for verifying notification handling. An OAuth2 access token comes from the FCM_ACCESS_TOKEN env var — never passed on the command line. Stdlib only (urllib). APNs direct sending needs a .p8 auth key + JWT and is out of scope for v1 (use FCM, which proxies to APNs for iOS).
 
 ## Screenshot
 
@@ -32,13 +32,18 @@ cd PushTester
 ## Usage
 
 ```bash
-FCM_SERVER_KEY=… python3 push_tester.py <device_token> --title "Hi" --body "Test"
+gcloud auth activate-service-account --key-file=service-account.json
+export FCM_ACCESS_TOKEN="$(gcloud auth print-access-token)"
+python3 push_tester.py <device_token> --project <firebase-project-id> --title "Hi" --body "Test"
 python3 push_tester.py --about
 ```
 
 ## Requirements
 
-- an FCM server key in `FCM_SERVER_KEY`
+- an OAuth2 access token with the `firebase.messaging` scope in `FCM_ACCESS_TOKEN` (for example from `gcloud auth print-access-token` after activating a service account that can send FCM messages)
+- the Firebase project id, via `--project` or `FCM_PROJECT_ID`
+
+The legacy `/fcm/send` API with server keys is shut down; this tool uses HTTP v1.
 
 ## Tools catalog
 
