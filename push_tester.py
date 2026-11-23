@@ -24,6 +24,7 @@ import sys
 import json
 import argparse
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ABOUT = ("\n  PushTester v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
@@ -54,8 +55,10 @@ def main():
         "token": a.token,
         "notification": {"title": a.title, "body": a.body},
     }}).encode()
+    # quote so a project id with / ? # cannot change the request path
+    project = urllib.parse.quote(a.project, safe=":")
     req = urllib.request.Request(
-        f"https://fcm.googleapis.com/v1/projects/{a.project}/messages:send", data=payload,
+        f"https://fcm.googleapis.com/v1/projects/{project}/messages:send", data=payload,
         headers={"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -65,7 +68,7 @@ def main():
     except Exception as e:
         print(f"send failed: {e}"); sys.exit(1)
     # v1 returns {"name": "projects/<id>/messages/<msg id>"} on success
-    ok = "name" in resp
+    ok = isinstance(resp, dict) and "name" in resp
     print(f"  ✓ sent {resp['name']}" if ok else f"  ✗ FCM response: {resp}")
     sys.exit(0 if ok else 1)
 
