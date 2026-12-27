@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-push_tester.py — PushTester (SudarshanTechLabs)   [UNVERIFIED — needs FCM creds]
+push_tester.py — PushTester (SudarshanTechLabs)   [needs FCM creds]
 
 Sends a test push via the Firebase Cloud Messaging HTTP v1 API to a device token, for
 verifying notification handling. Stdlib only (urllib).
@@ -28,7 +28,7 @@ import urllib.parse
 import urllib.request
 
 ABOUT = ("\n  PushTester v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 
 
 def main():
